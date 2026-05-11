@@ -1,0 +1,25 @@
+apiVersion: v2
+name: example-voting-app
+description: Umbrella Helm chart for the Example Voting App
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://./charts/common
+  - name: db
+    version: 0.1.0
+    repository: file://./charts/db
+  - name: redis
+    version: 0.1.0
+    repository: file://./charts/redis
+  - name: vote
+    version: 0.1.0
+    repository: file://./charts/vote
+  - name: result
+    version: 0.1.0
+    repository: file://./charts/result
+  - name: worker
+    version: 0.1.0
+    repository: file://./charts/worker

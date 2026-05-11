@@ -1,0 +1,32 @@
+# Development environment overrides
+# Keep resource usage and replica counts minimal for local testing.
+
+# PostgreSQL database settings for development
+db:
+  # Single replica is sufficient for dev
+  replicaCount: 1
+
+# Redis cache settings for development
+redis:
+  # Single replica is sufficient for dev
+  replicaCount: 1
+
+# Vote UI settings for development
+vote:
+  # Single replica for local/low-traffic testing
+  replicaCount: 1
+  env:
+    # Voting option A shown in the UI
+    OPTION_A: Cats
+    # Voting option B shown in the UI
+    OPTION_B: Dogs
+
+# Result UI settings for development
+result:
+  # Single replica for local/low-traffic testing
+  replicaCount: 1
+
+# Worker settings for development
+worker:
+  # Single replica is enough for low vote throughput
+  replicaCount: 1

@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Editor files
+.idea/
+*.swp
+*.swo
+
+# Logs and temp files
+*.log
+tmp/
+
+# Helm package artifacts
+*.tgz
+
+# Downloaded/packaged chart dependencies
+charts/**/charts/

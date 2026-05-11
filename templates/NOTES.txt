@@ -1,0 +1,4 @@
+Example Voting App has been installed.
+
+Vote UI:  NodePort 31000
+Result UI: NodePort 31001

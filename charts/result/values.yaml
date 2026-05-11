@@ -1,0 +1,55 @@
+# Override the full name of the release with this static name
+fullnameOverride: result
+
+# Number of results UI pod replicas to deploy (increase for load balancing)
+replicaCount: 1
+
+# Container image configuration
+image:
+  # Docker image repository for the results application
+  repository: dockersamples/examplevotingapp_result
+  # Image tag/version
+  tag: latest
+  # Image pull policy: IfNotPresent, Always, or Never
+  pullPolicy: IfNotPresent
+
+# Kubernetes Service configuration
+service:
+  # Service type: NodePort (external access via node IP:port) or ClusterIP (internal only)
+  type: NodePort
+  # External port that the service exposes
+  port: 8081
+  # Internal container port the service forwards to
+  targetPort: 80
+  # NodePort number (only used when type=NodePort, range 30000-32767)
+  nodePort: 31001
+  # Additional Kubernetes annotations for the service
+  annotations: {}
+
+# CPU and memory resource allocation
+resources:
+  requests:
+    # Minimum CPU guaranteed (Kubernetes scheduling requirement)
+    cpu: 50m
+    # Minimum memory guaranteed (Kubernetes scheduling requirement)
+    memory: 64Mi
+  limits:
+    # Maximum CPU the pod can use (will be throttled above this)
+    cpu: 250m
+    # Maximum memory the pod can use (OOMKilled above this)
+    memory: 256Mi
+
+# Pod annotations for monitoring, logging, or security tools
+podAnnotations: {}
+
+# Additional labels to attach to the pod
+podLabels: {}
+
+# Node selector to constrain pod scheduling to specific nodes
+nodeSelector: {}
+
+# Tolerations to allow pod scheduling on tainted nodes
+tolerations: []
+
+# Pod affinity rules for advanced scheduling
+affinity: {}

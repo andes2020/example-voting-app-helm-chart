@@ -1,0 +1,42 @@
+# Override the full name of the release with this static name
+fullnameOverride: worker
+
+# Number of worker pod replicas to deploy (increase for faster vote processing)
+replicaCount: 1
+
+# Container image configuration
+image:
+  # Docker image repository for the worker application
+  repository: dockersamples/examplevotingapp_worker
+  # Image tag/version
+  tag: latest
+  # Image pull policy: IfNotPresent, Always, or Never
+  pullPolicy: IfNotPresent
+
+# CPU and memory resource allocation
+resources:
+  requests:
+    # Minimum CPU guaranteed (Kubernetes scheduling requirement)
+    cpu: 50m
+    # Minimum memory guaranteed (Kubernetes scheduling requirement)
+    memory: 64Mi
+  limits:
+    # Maximum CPU the pod can use (will be throttled above this)
+    cpu: 250m
+    # Maximum memory the pod can use (OOMKilled above this)
+    memory: 256Mi
+
+# Pod annotations for monitoring, logging, or security tools
+podAnnotations: {}
+
+# Additional labels to attach to the pod
+podLabels: {}
+
+# Node selector to constrain pod scheduling to specific nodes
+nodeSelector: {}
+
+# Tolerations to allow pod scheduling on tainted nodes
+tolerations: []
+
+# Pod affinity rules for advanced scheduling
+affinity: {}

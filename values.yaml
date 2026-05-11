@@ -1,0 +1,63 @@
+# Global configuration applied to all subcharts
+global:
+  # imagePullSecrets: List of secret names to use for pulling container images from private registries
+  imagePullSecrets: []
+  # podAnnotations: Annotations to add to all pods in the application
+  podAnnotations: {}
+  # podLabels: Additional labels to add to all pods in the application
+  podLabels: {}
+
+# PostgreSQL database configuration
+db:
+  # Number of database pod replicas (scale for high availability)
+  replicaCount: 1
+  # Resource requests and limits for the database pod
+  resources:
+    requests:
+      # Minimum CPU guaranteed for the database
+      cpu: 100m
+      # Minimum memory guaranteed for the database
+      memory: 128Mi
+    limits:
+      # Maximum CPU the database can use
+      cpu: 500m
+      # Maximum memory the database can use
+      memory: 512Mi
+
+# Redis cache configuration
+redis:
+  # Number of Redis pod replicas (scale for high availability)
+  replicaCount: 1
+  # Resource requests and limits for the Redis pod
+  resources:
+    requests:
+      # Minimum CPU guaranteed for Redis
+      cpu: 50m
+      # Minimum memory guaranteed for Redis
+      memory: 64Mi
+    limits:
+      # Maximum CPU Redis can use
+      cpu: 250m
+      # Maximum memory Redis can use
+      memory: 256Mi
+
+# Voting UI application configuration
+vote:
+  # Number of vote UI pod replicas (increase for load balancing)
+  replicaCount: 1
+  # Environment variables for the vote application
+  env:
+    # First voting option displayed in the UI
+    OPTION_A: Cats
+    # Second voting option displayed in the UI
+    OPTION_B: Dogs
+
+# Results UI application configuration
+result:
+  # Number of result UI pod replicas (increase for load balancing)
+  replicaCount: 1
+
+# Background worker configuration
+worker:
+  # Number of worker pod replicas (increase for processing votes faster)
+  replicaCount: 1

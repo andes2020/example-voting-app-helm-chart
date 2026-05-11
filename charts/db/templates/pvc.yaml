@@ -1,0 +1,17 @@
+{{- if eq .Values.storage.type "pvc" }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ include "example-voting-app.common.fullname" . }}-data
+  labels:
+    {{- include "example-voting-app.common.labels" . | nindent 4 }}
+spec:
+  accessModes:
+{{ toYaml .Values.storage.accessModes | nindent 4 }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.size }}
+{{- with .Values.storage.storageClassName }}
+  storageClassName: {{ . | quote }}
+{{- end }}
+{{- end }}

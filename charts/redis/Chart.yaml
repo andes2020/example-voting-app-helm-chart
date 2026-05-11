@@ -1,0 +1,10 @@
+apiVersion: v2
+name: redis
+description: Redis cache subchart for the Example Voting App
+type: application
+version: 0.1.0
+appVersion: "alpine"
+dependencies:
+  - name: common
+    version: 0.1.0
+    repository: file://../common

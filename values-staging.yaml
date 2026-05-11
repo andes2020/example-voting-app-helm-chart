@@ -1,0 +1,54 @@
+# Staging environment overrides
+# Mirrors production behavior with moderate sizing for pre-release validation.
+
+# PostgreSQL database settings for staging
+db:
+  # Single replica in staging unless HA behavior is under test
+  replicaCount: 1
+  resources:
+    requests:
+      # Minimum CPU reserved for database pod
+      cpu: 100m
+      # Minimum memory reserved for database pod
+      memory: 128Mi
+    limits:
+      # Maximum CPU available to database pod
+      cpu: 500m
+      # Maximum memory available to database pod
+      memory: 512Mi
+
+# Redis cache settings for staging
+redis:
+  # Single replica in staging unless HA behavior is under test
+  replicaCount: 1
+  resources:
+    requests:
+      # Minimum CPU reserved for Redis pod
+      cpu: 50m
+      # Minimum memory reserved for Redis pod
+      memory: 64Mi
+    limits:
+      # Maximum CPU available to Redis pod
+      cpu: 250m
+      # Maximum memory available to Redis pod
+      memory: 256Mi
+
+# Vote UI settings for staging
+vote:
+  # One replica is typically enough for validation traffic
+  replicaCount: 1
+  env:
+    # Voting option A shown in the UI
+    OPTION_A: Cats
+    # Voting option B shown in the UI
+    OPTION_B: Dogs
+
+# Result UI settings for staging
+result:
+  # One replica is typically enough for validation traffic
+  replicaCount: 1
+
+# Worker settings for staging
+worker:
+  # One worker is typically enough for staging load
+  replicaCount: 1

@@ -1,0 +1,67 @@
+# Override the full name of the release with this static name
+fullnameOverride: redis
+
+# Number of Redis pod replicas to deploy
+replicaCount: 1
+
+# Container image configuration
+image:
+  # Docker image repository for Redis
+  repository: redis
+  # Image tag/version (alpine is lightweight)
+  tag: alpine
+  # Image pull policy: IfNotPresent, Always, or Never
+  pullPolicy: IfNotPresent
+
+# Kubernetes Service configuration
+service:
+  # Service type: ClusterIP (internal only) or LoadBalancer (external access)
+  type: ClusterIP
+  # External port that the service exposes
+  port: 6379
+  # Internal container port the service forwards to
+  targetPort: 6379
+  # Additional Kubernetes annotations for the service
+  annotations: {}
+
+# Storage configuration for Redis data persistence
+storage:
+  # Storage type: "emptyDir" (ephemeral, lost on pod restart) or "pvc" (persistent)
+  type: emptyDir
+  # Mount path inside the container for data
+  mountPath: /data
+  # PVC access modes (ReadWriteOnce is most common)
+  accessModes:
+    - ReadWriteOnce
+  # PVC size (only used when storage.type=pvc)
+  size: 1Gi
+  # StorageClass name for PVC (leave empty to use cluster default)
+  storageClassName: ""
+
+# CPU and memory resource allocation
+resources:
+  requests:
+    # Minimum CPU guaranteed (Kubernetes scheduling requirement)
+    cpu: 50m
+    # Minimum memory guaranteed (Kubernetes scheduling requirement)
+    memory: 64Mi
+  limits:
+    # Maximum CPU the pod can use (will be throttled above this)
+    cpu: 250m
+    # Maximum memory the pod can use (OOMKilled above this)
+    memory: 256Mi
+
+# Pod annotations for monitoring, logging, or security tools
+podAnnotations: {}
+
+# Additional labels to attach to the pod
+podLabels: {}
+
+# Node selector to constrain pod scheduling to specific nodes
+nodeSelector: {}
+
+# Tolerations to allow pod scheduling on tainted nodes
+tolerations: []
+
+# Pod affinity rules for advanced scheduling
+affinity: {}

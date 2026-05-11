@@ -1,0 +1,54 @@
+# Production environment overrides
+# Increase replicas and resource limits for reliability and sustained traffic.
+
+# PostgreSQL database settings for production
+db:
+  # Keep at 1 unless using a replicated Postgres strategy externally
+  replicaCount: 1
+  resources:
+    requests:
+      # Guaranteed CPU for stable DB performance under load
+      cpu: 200m
+      # Guaranteed memory for stable DB performance under load
+      memory: 256Mi
+    limits:
+      # Upper CPU bound for database container
+      cpu: 1
+      # Upper memory bound for database container
+      memory: 1Gi
+
+# Redis cache settings for production
+redis:
+  # Keep at 1 unless using Redis HA architecture
+  replicaCount: 1
+  resources:
+    requests:
+      # Guaranteed CPU for cache responsiveness
+      cpu: 100m
+      # Guaranteed memory for cache responsiveness
+      memory: 128Mi
+    limits:
+      # Upper CPU bound for Redis container
+      cpu: 500m
+      # Upper memory bound for Redis container
+      memory: 512Mi
+
+# Vote UI settings for production
+vote:
+  # Two replicas for higher availability and traffic handling
+  replicaCount: 2
+  env:
+    # Voting option A shown in the UI
+    OPTION_A: Cats
+    # Voting option B shown in the UI
+    OPTION_B: Dogs
+
+# Result UI settings for production
+result:
+  # Two replicas for higher availability and traffic handling
+  replicaCount: 2
+
+# Worker settings for production
+worker:
+  # Multiple workers process votes faster and reduce queue latency
+  replicaCount: 2
